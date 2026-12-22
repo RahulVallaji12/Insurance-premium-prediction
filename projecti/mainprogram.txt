@@ -1,0 +1,120 @@
+import java.util.Scanner;
+
+public class InsurancePredictionFinal {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        char choice;
+
+        do {
+            System.out.println("\n======================================");
+            System.out.println("   INSURANCE PREMIUM PREDICTION");
+            System.out.println("======================================");
+
+            System.out.print("Enter Age: ");
+            int age = sc.nextInt();
+
+            System.out.print("Enter Gender (male/female): ");
+            String gender = sc.next();
+
+            System.out.print("Enter BMI: ");
+            double bmi = sc.nextDouble();
+
+            System.out.print("Enter Number of Children: ");
+            int children = sc.nextInt();
+
+            System.out.print("Smoker (yes/no): ");
+            String smoker = sc.next();
+
+            System.out.print("Enter Region (north/south/east/west): ");
+            String region = sc.next();
+
+            // 🔄 UPDATED ORDER: Income Type first
+            System.out.print("Income Type (monthly/yearly): ");
+            String incomeType = sc.next();
+
+            System.out.print("Enter Income Amount: ");
+            double income = sc.nextDouble();
+
+            // Convert monthly → yearly
+            if (incomeType.equalsIgnoreCase("monthly")) {
+                income *= 12;
+            }
+
+            // Coverage Amount
+            System.out.print("Enter Insurance Coverage Amount (₹): ");
+            double coverage = sc.nextDouble();
+
+            double premium = 2000;
+
+            // Factors
+            premium += (age > 30) ? 2000 : 1000;
+            premium += gender.equalsIgnoreCase("male") ? 500 : 300;
+            premium += (bmi > 25) ? 3000 : 1000;
+            premium += children * 500;
+
+            if (smoker.equalsIgnoreCase("yes")) {
+                premium += 8000;
+            }
+
+            switch (region.toLowerCase()) {
+                case "south": premium += 500; break;
+                case "east": premium += 300; break;
+                case "west": premium += 400; break;
+                default: premium += 200;
+            }
+
+            // Income factor
+            if (income > 1000000) {
+                premium += 3000;
+            } else if (income > 500000) {
+                premium += 2000;
+            } else {
+                premium += 1000;
+            }
+
+            // Coverage factor
+            premium += (coverage / 100000) * 500;
+
+            // Payment Type
+            System.out.print("Payment Type (monthly/yearly): ");
+            String paymentType = sc.next();
+
+            double finalPremium;
+
+            if (paymentType.equalsIgnoreCase("monthly")) {
+                finalPremium = premium / 12;
+            } else {
+                finalPremium = premium;
+            }
+
+            // Output
+            System.out.println("\n======================================");
+            System.out.println("       INSURANCE SUMMARY");
+            System.out.println("======================================");
+
+            System.out.println("Yearly Income: ₹" + income);
+            System.out.println("Coverage Amount: ₹" + coverage);
+            System.out.println("Payment Type: " + paymentType);
+
+            System.out.println("--------------------------------------");
+
+            if (paymentType.equalsIgnoreCase("monthly")) {
+                System.out.println("Monthly Premium: ₹" + finalPremium);
+            } else {
+                System.out.println("Yearly Premium: ₹" + finalPremium);
+            }
+
+            System.out.println("======================================");
+
+            // Reset option
+            System.out.print("\nDo you want to calculate again? (y/n): ");
+            choice = sc.next().charAt(0);
+
+        } while (choice == 'y' || choice == 'Y');
+
+        System.out.println("\nThank you!");
+        sc.close();
+    }
+}
